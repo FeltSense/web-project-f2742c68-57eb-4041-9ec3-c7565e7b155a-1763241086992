@@ -1,0 +1,82 @@
+{
+  "componentsToGenerate": [
+    "Navigation",
+    "Hero",
+    "CategoryGrid",
+    "ProductFilter",
+    "LookbookGallery",
+    "DesignerCollections",
+    "ServicesOverview",
+    "PricingCards",
+    "ConsultationForm",
+    "InstagramFeed",
+    "NewsletterModal",
+    "SizeGuideModal",
+    "BlogGrid",
+    "Testimonials",
+    "Footer"
+  ],
+  "estimatedChallenges": [
+    {
+      "component": "Navigation",
+      "challenge": "Sticky navigation with elegant dropdown menus for categories",
+      "mitigation": "Use useState for menu state, CSS for smooth transitions, ensure mobile hamburger menu"
+    },
+    {
+      "component": "LookbookGallery",
+      "challenge": "Image gallery with hover effects, lightbox, and filtering",
+      "mitigation": "Use useState for selected image and filter state, map() for rendering, proper key props, consider adding 'use client' directive"
+    },
+    {
+      "component": "ProductFilter",
+      "challenge": "Complex filtering logic across multiple categories",
+      "mitigation": "Manage filter state with useState, use filter() and map() methods, ensure performant re-renders"
+    },
+    {
+      "component": "ConsultationForm",
+      "challenge": "Multi-field form with validation, style preferences, budget ranges",
+      "mitigation": "Use controlled components with useState, validate on submit, provide clear error messages, needs 'use client' directive"
+    },
+    {
+      "component": "InstagramFeed",
+      "challenge": "Displaying Instagram-like grid with mock data",
+      "mitigation": "Use static mock data array, map() for rendering, CSS Grid for layout, hover effects with CSS"
+    },
+    {
+      "component": "NewsletterModal",
+      "challenge": "Modal overlay with form, appearing conditionally",
+      "mitigation": "Use useState for modal visibility, proper z-index and overlay styling, form validation, needs 'use client' directive"
+    },
+    {
+      "component": "PricingCards",
+      "challenge": "Elegant pricing tiers with feature comparisons and hover effects",
+      "mitigation": "Use map() over pricing array, CSS for hover animations, clear visual hierarchy"
+    },
+    {
+      "component": "SizeGuideModal",
+      "challenge": "Comprehensive size chart in modal format",
+      "mitigation": "Use state for modal visibility, table structure for size data, accessible close buttons"
+    }
+  ],
+  "fixerContext": {
+    "expectedStructure": "Simple Next.js app. Components in components/ folder at root. app/page.tsx imports from ../components/. Each page (home, services, portfolio, contact, pricing, blog) in app/[page]/page.tsx",
+    "importPaths": "Use '../components/ComponentName' from app/page.tsx and '../../components/ComponentName' from app/[page]/page.tsx",
+    "commonIssues": [
+      "Missing 'use client' directive on interactive components (forms, modals, filters, galleries with state)",
+      "Import path mismatches - ensure relative paths are correct from each page",
+      "Image optimization - use Next.js Image component with proper width/height",
+      "Hover effects need proper CSS not inline styles for performance",
+      "Filter state management - ensure useState is properly declared at component top",
+      "Form validation - add proper error handling and user feedback",
+      "Modal overlays - ensure proper z-index and body scroll lock",
+      "Gallery lightbox - needs state management for selected image",
+      "Map/filter operations - always include unique key prop",
+      "Instagram feed - use mock data array with proper structure",
+      "Responsive design - use Tailwind breakpoints consistently",
+      "Navigation state - hamburger menu needs useState toggle",
+      "All pages must share the same Navigation and Footer components",
+      "Color palette must be consistent across all 6 pages",
+      "Each page should cross-reference other pages with proper navigation links"
+    ]
+  }
+}
